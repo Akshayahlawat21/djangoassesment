@@ -1,9 +1,4 @@
-"""
-route_api AppConfig.
 
-On application startup (ready()), loads the fuel CSV and builds
-the KDTree so all subsequent requests are fast.
-"""
 import logging
 
 from django.apps import AppConfig
@@ -16,15 +11,11 @@ class RouteApiConfig(AppConfig):
     name = "route_api"
 
     def ready(self):
-        """
-        Called once when Django starts.
-        Loads fuel data into memory and builds spatial index.
-        Skips during management commands that don't need data (e.g. migrate).
-        """
+        
         import sys
-        # Avoid loading during manage.py migrate / makemigrations
+        
         SKIP_CMDS = ("migrate", "makemigrations", "collectstatic", "check",
-                     "shell", "dbshell", "inspectdb", "showmigrations")
+                     , "dbshell", "inspectdb", "showmigrations")
         if any(cmd in sys.argv for cmd in SKIP_CMDS):
             return
 

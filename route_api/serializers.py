@@ -1,13 +1,11 @@
-"""
-DRF Serializers for the Fuel Route API.
-"""
+
 from rest_framework import serializers
 
 
-# ── Input ──────────────────────────────────────────────────────────────────────
+
 
 class RouteRequestSerializer(serializers.Serializer):
-    """Validates the incoming POST body."""
+    
     start = serializers.CharField(
         max_length=200,
         help_text="Starting location within the USA (city, state or full address).",
@@ -18,10 +16,10 @@ class RouteRequestSerializer(serializers.Serializer):
     )
 
 
-# ── Output ─────────────────────────────────────────────────────────────────────
+
 
 class FuelStopSerializer(serializers.Serializer):
-    """Represents a single planned fuel stop."""
+    
     name = serializers.CharField()
     address = serializers.CharField()
     city = serializers.CharField()
@@ -47,7 +45,7 @@ class RouteSummarySerializer(serializers.Serializer):
 
 
 class RouteResponseSerializer(serializers.Serializer):
-    """Full API response shape."""
+    
     start = serializers.CharField()
     finish = serializers.CharField()
     route_geometry = serializers.ListField(
